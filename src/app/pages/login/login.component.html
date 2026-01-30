@@ -1,0 +1,41 @@
+<div class="login-container">
+    <div class="login-card">
+        <h2>Iniciar Sesion</h2>
+        <!-- Formulario reactivo vinculado con formGroup -->
+        <!-- (ngSubmit) ejecuta onSubmit() al enviar -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <!-- Campo Usuario -->
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" formControlName="username" class="form-control"
+                    placeholder="Introduce tu usuario">
+                <!-- Mensaje de error si la validacion falla -->
+                <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+                    class="error-text">
+                    El usuario es requerido
+                </div>
+            </div>
+
+            <!-- Campo Contrasenia -->
+            <div class="form-group">
+                <label for="password">Contrasenia</label>
+                <input type="password" id="password" formControlName="password" class="form-control"
+                    placeholder="Introduce tu contrasenia">
+                <!-- Mensaje de error si la validacion falla -->
+                <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                    class="error-text">
+                    La contrasenia es requerida
+                </div>
+            </div>
+
+            <!-- Alerta de error general (ej. credenciales invalidas) -->
+            <div *ngIf="error" class="alert alert-danger">
+                {{ error }}
+            </div>
+
+            <!-- Boton de envio, deshabilitado si el formulario es invalido -->
+            <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary">Entrar</button>
+        </form>
+    </div>
+</div>

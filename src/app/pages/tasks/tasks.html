@@ -1,0 +1,40 @@
+<!-- Seccion principal de la lista de tareas -->
+<section class="card">
+    <h2>Lista de tareas</h2>
+
+    <!-- Muestra un mensaje mientras se cargan los datos -->
+    @if (loading) {
+    <p>Cargando...</p>
+    }
+
+    <!-- Muestra un mensaje si ocurre un error -->
+    @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+    }
+
+    <!-- Si no hay tareas, mostramos un mensaje indicativo -->
+    @if (!loading && !errorMsg && tasks.length === 0) {
+    <p>No hay tareas todavia.</p>
+    } @else if (!loading && !errorMsg) {
+    <!-- Lista de tareas iterando sobre el array tasks -->
+    <ul class="list">
+        <!-- @for itera sobre la lista. track t.id optimiza el rendimiento -->
+        @for (t of tasks; track t.id) {
+        <li class="item">
+            <div>
+                <!-- Mostramos el titulo de la tarea -->
+                <strong>{{ t.title }}</strong>
+
+                <!-- Si existe descripcion, la mostramos -->
+                @if (t.description) {
+                <div class="muted">{{ t.description }}</div>
+                }
+            </div>
+
+            <!-- Boton para eliminar la tarea pasando su ID -->
+            <button class="btn btn-ghost" (click)="remove(t.id)">Eliminar</button>
+        </li>
+        }
+    </ul>
+    }
+</section>

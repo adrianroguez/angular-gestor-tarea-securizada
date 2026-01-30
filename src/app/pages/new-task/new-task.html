@@ -1,0 +1,38 @@
+<!-- Seccion para crear una nueva tarea -->
+<section class="card">
+    <h2>Nueva tarea</h2>
+
+    <!-- Formulario reactivo enlazado con [formGroup] y evento (ngSubmit) -->
+    <form [formGroup]="form" (ngSubmit)="save()">
+        <label>
+            Titulo
+            <!-- Control del formulario enlazado con formControlName -->
+            <input class="input" formControlName="title" />
+        </label>
+
+        <!-- Mensaje de error si el campo ha sido tocado y es invalido -->
+        @if (form.controls.title.touched && form.controls.title.invalid) {
+        <div class="error">
+            El titulo es obligatorio y debe tener al menos 3 caracteres.
+        </div>
+        }
+
+        <label>
+            Descripcion (opcional)
+            <input class="input" formControlName="description" />
+        </label>
+
+        <label class="check">
+            <input type="checkbox" formControlName="completed" />
+            Completada
+        </label>
+
+        <!-- Botones de accion -->
+        <div class="row">
+            <!-- type="submit" envia el formulario -->
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <!-- type="button" solo ejecuta el evento click -->
+            <button class="btn btn-ghost" type="button" (click)="cancel()">Cancelar</button>
+        </div>
+    </form>
+</section>

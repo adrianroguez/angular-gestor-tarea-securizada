@@ -1,0 +1,15 @@
+<!-- Barra de navegacion principal -->
+<nav class="nav">
+    <!-- Enlace a la raiz. routerLinkActive marca el enlace activo -->
+    <!-- [class.disabled] deshabilita visualmente el enlace si no esta logueado -->
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+        [class.disabled]="!authService.isLoggedIn()">Tareas</a>
+
+    <!-- Enlace a la pagina de creacion de tarea -->
+    <a routerLink="/nueva" routerLinkActive="active" [class.disabled]="!authService.isLoggedIn()">Nueva Tarea</a>
+
+    <!-- Boton de cerrar sesion -->
+    <!-- Solo visible (*ngIf) si el usuario esta logueado -->
+    <button class="btn btn-ghost" (click)="logout()" *ngIf="authService.isLoggedIn()" style="margin-left: auto;">Cerrar
+        Sesion</button>
+</nav>
