@@ -1,1 +1,0 @@
-# angular-gestor-tarea-securizada
